@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Power BI Report</title>
+    <script src="https://cdn.jsdelivr.net/npm/powerbi-client@2.22.1/dist/powerbi.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #0f0f19;
+            color: #ffffff;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-radius: 10px;
+        }
+        .report-container {
+            height: 800px;
+            background: #1a1a2e;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            text-align: center;
+            padding: 20px;
+        }
+        .placeholder-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            color: #4a90e2;
+        }
+        .instructions {
+            background: #16213e;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        .code {
+            background: #0f0f19;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+        .steps {
+            text-align: left;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .step {
+            margin-bottom: 15px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .step:before {
+            content: counter(step);
+            counter-increment: step;
+            position: absolute;
+            left: 0;
+            top: 0;
+            background: #4a90e2;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+        ol {
+            counter-reset: step;
+            padding-left: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Evo-Lens Power BI Analytics</h1>
+            <p>Interactive dashboard for research data visualization</p>
+        </div>
+        
+        <div class="report-container">
+            <div class="placeholder">
+                <div class="placeholder-icon">📊</div>
+                <h2>Power BI Report Placeholder</h2>
+                <p>This section will display your Power BI analytics dashboard</p>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>How to Embed Your Power BI Report:</h3>
+            <div class="steps">
+                <ol>
+                    <li class="step">Publish your Power BI report to Power BI Service</li>
+                    <li class="step">Get the embed URL from the Power BI service</li>
+                    <li class="step">Update the powerBI configuration in src/src/lib/content.ts with your report URL</li>
+                    <li class="step">If using secure embedding, configure app registration and obtain access tokens</li>
+                </ol>
+                
+                <h4>Example Embed URL Format:</h4>
+                <div class="code">
+                    https://app.powerbi.com/reportEmbed?reportId=YOUR_REPORT_ID&groupId=YOUR_GROUP_ID
+                </div>
+                
+                <h4>For Development Testing:</h4>
+                <p>Update the powerBI configuration in src/src/lib/content.ts with your actual Power BI report URL:</p>
+                <div class="code">
+                    powerBI: {
+                      reportUrl: "https://app.powerbi.com/reportEmbed?reportId=YOUR_REPORT_ID&groupId=YOUR_GROUP_ID",
+                      reportId: "YOUR_REPORT_ID",
+                      groupId: "YOUR_GROUP_ID"
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
